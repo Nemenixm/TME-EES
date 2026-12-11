@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso · Registro de coches</title>
+  <link rel="stylesheet" href="/css/styles.css?v=2.6.4">
+<meta name="theme-color" content="#C54A0B"><link rel="manifest" href="/worker.webmanifest"><link rel="apple-touch-icon" href="/icons/worker-180-tme.png"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" href="/icons/worker-192-tme.png"><link rel="preload" as="image" href="/icons/worker-512-tme.png"><link rel="stylesheet" href="/css/splash.css?v=2.6.4"><script>document.documentElement.classList.add('ees-starting');</script><script src="/js/splash.js?v=2.6.4" defer></script></head>
+<body class="centered-page"><div id="ees-splash" role="status" aria-label="Abriendo Registro EES"><div class="splash-content"><img src="/icons/worker-512-tme.png" width="512" height="512" alt="TME EES"><div class="splash-loader" aria-hidden="true"></div><p class="splash-caption">Iniciando aplicación…</p></div></div>
+  <main class="login-card">
+    <p class="eyebrow">Control portuario</p>
+    <h1>Registro de coches</h1>
+    <p class="muted">Introduce tu nombre y la contraseña del día.</p>
+
+    <form id="login-form" class="stack-form">
+      <label>
+        Nombre del trabajador
+        <input id="worker-name" name="workerName" maxlength="80" autocomplete="name" required>
+      </label>
+
+      <label>
+        Clave diaria (6 cifras)
+        <input id="daily-password" name="password" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" autocomplete="one-time-code" required>
+      </label>
+
+      <button class="primary-button" type="submit">Entrar</button>
+      <p id="login-error" class="error-message" role="alert"></p>
+    </form>
+
+    <a class="small-link" href="/descargar">Instalar aplicación</a>
+    <a class="small-link" href="/coordinador">Acceso del coordinador</a>
+  </main>
+  <script src="/js/login.js?v=2.6.4" defer></script>
+</body>
+</html>

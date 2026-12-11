@@ -1,0 +1,29 @@
+{
+  "name": "barcos-coches-app",
+  "version": "2.6.4",
+  "private": true,
+  "type": "module",
+  "description": "Registro de coches por barco, EES y notificaciones",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "db:init": "node src/init-db.js",
+    "check": "node --check src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.1",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^9.0.3",
+    "pg": "^8.22.0",
+    "jszip": "^3.10.1"
+  }
+}

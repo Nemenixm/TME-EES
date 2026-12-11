@@ -1,0 +1,39 @@
+{
+  "id": "/ees-coordinator",
+  "name": "Registro EES · Coordinador",
+  "short_name": "EES Coordinador",
+  "description": "Control portuario de embarques y desembarques. Requiere conexión al servidor.",
+  "lang": "es",
+  "start_url": "/coordinador",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F64B01",
+  "theme_color": "#C54A0B",
+  "icons": [
+    {
+      "src": "/icons/coordinator-192-tme.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/coordinator-512-tme.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/coordinator-192-tme-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/coordinator-512-tme-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}

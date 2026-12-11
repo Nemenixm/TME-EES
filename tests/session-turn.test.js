@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {nextTurnExpiry,sessionInCurrentTurn} from '../src/services/session-turn.js';
+import {getMadridDate} from '../src/utils.js';
+import {generateDailyCode,isDailyCode} from '../src/services/turn-code.js';
+import {makeLoginLimiter} from '../src/services/login-limit.js';
+const d=s=>new Date(s);
+const iso=s=>new Date(s*1000).toISOString();
+test('clave numérica de seis cifras, acepta ceros iniciales',()=>{for(let i=0;i<1000;i++)assert.match(generateDailyCode(),/^\d{6}$/);assert.equal(isDailyCode('001234'),true);for(const v of ['12345','A12345','1234567',123456])assert.equal(isDailyCode(v),false);});
+test('vencimiento exacto de turno en invierno y verano',()=>{assert.equal(iso(nextTurnExpiry(d('2026-12-10T03:00:00Z'))),'2026-12-10T04:30:00.000Z');assert.equal(iso(nextTurnExpiry(d('2026-12-10T04:30:00Z'))),'2026-12-11T04:30:00.000Z');assert.equal(iso(nextTurnExpiry(d('2026-07-22T03:30:00Z'))),'2026-07-23T03:30:00.000Z');});
+test('cambio de hora: turno de 23 y 25 horas',()=>{assert.equal(iso(nextTurnExpiry(d('2026-03-28T04:30:00Z'))),'2026-03-29T03:30:00.000Z');assert.equal(iso(nextTurnExpiry(d('2026-10-24T03:30:00Z'))),'2026-10-25T04:30:00.000Z');});
+test('los dos roles conservan sesión hasta las 05:30, no después',()=>{for(const role of ['worker','coordinator']){const session={role,validDate:'2026-12-09'};assert.equal(sessionInCurrentTurn(session,d('2026-12-10T04:29:59Z')),true);assert.equal(sessionInCurrentTurn(session,d('2026-12-10T04:30:00Z')),false);}});
+test('coordinador previo mantiene sesión del turno y no del anterior',()=>{const session={role:'coordinator',iat:+d('2026-12-09T12:00:00Z')/1000};assert.ok(sessionInCurrentTurn(session,d('2026-12-10T04:29:59Z')));assert.ok(!sessionInCurrentTurn(session,d('2026-12-10T04:30:00Z')));assert.ok(!sessionInCurrentTurn({role:'worker'},d('2026-12-10T04:29:59Z')));});
+test('limitación de intentos fallidos y devolución de intentos correctos',()=>{let t=0;const reserve=makeLoginLimiter({limit:2,windowMs:1000,clock:()=>t});reserve('worker:1').success();reserve('worker:1');reserve('worker:1');assert.equal(reserve('worker:1').retryAfter,1);assert.ok(reserve('coordinator:1').success);t=1001;assert.ok(reserve('worker:1').success);});
